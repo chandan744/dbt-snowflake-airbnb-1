@@ -32,6 +32,9 @@ jobs:
           cache-dependency-glob: "pyproject.toml"
 #      - run: uv python install 3.13
 #      - run: uv sync
+      - name: Install dbt Fusion
+        run: |
+          curl -fsSL https://public.cdn.getdbt.com/fs/install/install.sh | sh
       - name: Verify dbt Fusion
         run: |
           which dbt
