@@ -32,7 +32,15 @@ jobs:
           cache-dependency-glob: "pyproject.toml"
 #      - run: uv python install 3.13
 #      - run: uv sync
-      - run: cd airbnb && dbt deps --profiles-dir _prod_profiles --target prod
+      - name: Verify dbt Fusion
+        run: |
+          which dbt
+          dbt --version
+#      - run: cd airbnb && dbt deps --profiles-dir _prod_profiles --target prod
+      - name: Install dbt dependencies
+        run: |
+          cd airbnb
+          dbt deps --profiles-dir _prod_profiles --target prod
       - run: cd airbnb && dbt build --profiles-dir _prod_profiles --target prod
       - name: Upload prod target as artifact
         uses: actions/upload-artifact@v4
