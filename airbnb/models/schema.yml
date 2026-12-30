@@ -42,7 +42,7 @@ models:
         defined_in: dim_hosts_cleansed
         deprecation_date: 2030-01-01
       - v: 2
-        deined_in: dim_hosts_cleansed_v2
+        defined_in: dim_hosts_cleansed_v2
         columns:
           - include: '*'
             exclude: [host_name]
