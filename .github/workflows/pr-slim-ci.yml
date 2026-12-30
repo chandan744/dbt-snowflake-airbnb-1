@@ -58,6 +58,6 @@ jobs:
       - name: dbt build (slim CI if manifest available, else full)
         run: |
           cd airbnb
-          uv run dbt build --profiles-dir _prod_profiles --target dev \
+          dbt build --profiles-dir _prod_profiles --target dev \
             --select state:modified+ --defer --state ./prod-target
 #          uv run dbt build --profiles-dir _prod_profiles --target dev \
