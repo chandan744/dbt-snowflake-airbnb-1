@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   build:
-    name: Production deps and build
+    name: Prod deps and build
     if: github.repository != 'zoltanctoth/complete-dbt-bootcamp-zero-to-hero'
     runs-on: ubuntu-latest
     env:
